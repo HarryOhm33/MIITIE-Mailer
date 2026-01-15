@@ -6,13 +6,13 @@ module.exports = [
     email: "hariprojectest1@gmail.com",
     phone: "9939261969",
   },
-  {
-    id: 2,
-    founderName: "Hari Om",
-    companyName: "InnoSpark Labs",
-    email: "hariprojectest2@gmail.com",
-    phone: "9939261969",
-  },
+  // {
+  //   id: 2,
+  //   founderName: "Hari Om",
+  //   companyName: "InnoSpark Labs",
+  //   email: "hariprojectest2@gmail.com",
+  //   phone: "9939261969",
+  // },
   {
     id: 3,
     founderName: "Abdul Allam Faraz",
