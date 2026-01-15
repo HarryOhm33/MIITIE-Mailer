@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIITIE Incubatee Details</title>
+    <style>
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 30px 20px;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Container for email */
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #000000 0%, #2d3748 100%);
+            padding: 35px 20px;
+            text-align: center;
+            border-bottom: 4px solid #f57c00;
+        }
+
+        .logo {
+            max-height: 80px;
+            width: auto;
+            filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.1));
+        }
+
+        /* Content */
+        .content {
+            padding: 40px 35px;
+            color: #333333;
+        }
+
+        .greeting {
+            margin-bottom: 25px;
+            font-size: 18px;
+            color: #2d3748;
+        }
+
+        .highlight-name {
+            color: #f57c00;
+            font-weight: bold;
+            background: linear-gradient(90deg, #f57c00, #ff9800);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .message {
+            margin-bottom: 25px;
+            font-size: 16px;
+            color: #4a5568;
+        }
+
+        .check-details {
+            background: #f8fafc;
+            border-left: 4px solid #4299e1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+
+        .check-details h3 {
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .url-link {
+            display: block;
+            background: #edf2f7;
+            padding: 12px 15px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 14px;
+            color: #2d3748;
+            margin: 10px 0;
+            word-break: break-all;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid #cbd5e0;
+        }
+
+        .url-link:hover {
+            background: #e2e8f0;
+            color: #1a202c;
+            border-color: #a0aec0;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .button-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #f57c00 0%, #ff9800 100%);
+            color: #ffffff;
+            padding: 16px 35px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(245, 124, 0, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(245, 124, 0, 0.4);
+            background: linear-gradient(135deg, #e06b00 0%, #f57c00 100%);
+        }
+
+        .regards {
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 2px dashed #e2e8f0;
+        }
+
+        .contact-info {
+            background: #f0f9ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border: 1px solid #bee3f8;
+        }
+
+        .contact-info h4 {
+            color: #2b6cb0;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .footer-note {
+            font-size: 12px;
+            color: #718096;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            padding: 15px;
+            margin: 10px;
+            background: #f8fafc;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #f57c00;
+            color: white;
+            border-radius: 50%;
+            line-height: 30px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* Responsive styles */
+        @media only screen and (max-width: 600px) {
+            body {
+                padding: 15px 10px;
+                background: #667eea;
+            }
+
+            .email-container {
+                border-radius: 12px;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .cta-button {
+                padding: 15px 25px;
+                font-size: 15px;
+                display: block;
+                width: 100%;
+                margin: 0 auto;
+            }
+
+            .header {
+                padding: 25px 15px;
+            }
+
+            .logo {
+                max-height: 70px;
+            }
+
+            .steps-container {
+                flex-direction: column;
+            }
+
+            .step {
+                margin: 8px 0;
+            }
+        }
+
+        @media only screen and (max-width: 480px) {
+            .content {
+                padding: 25px 15px;
+            }
+
+            .message {
+                font-size: 15px;
+            }
+
+            .cta-button {
+                padding: 14px 20px;
+                font-size: 14px;
+            }
+
+            .url-link {
+                font-size: 12px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <img src="https://miitie.org/assets/miitie-logo-DI0AQoyl.jpg" alt="MIITIE Logo" class="logo" />
+        </div>
+
+        <!-- Body Content -->
+        <div class="content">
+            <p class="greeting">Dear <span class="highlight-name">{{FOUNDER_NAME}}</span>,</p>
+
+            <p class="message">
+                Greetings from <b>MIITIE Incubation Cell</b>.
+            </p>
+
+            <p class="message">
+                To update our official website with the latest incubatee information,
+                we request <span class="highlight-name">{{COMPANY_NAME}}</span> to kindly verify and update your
+                details.
+            </p>
+
+            <div class="check-details">
+                <h3>📋 First, Check Your Current Details</h3>
+                <p>Please visit our incubatees page to see if your information is already listed:</p>
+                <a href="https://miitie.org/incubatees" class="url-link" target="_blank">
+                    Check Incubatee Details on MIITIE.org
+                </a>
+                <p>If your data is missing or needs updates, please proceed to fill the form below.</p>
+            </div>
+
+            <!-- <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <strong>Check Website</strong>
+                    <p>Verify your details on miitie.org</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <strong>Fill Form</strong>
+                    <p>Update if needed</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <strong>Get Updated</strong>
+                    <p>Appear on our website</p>
+                </div>
+            </div> -->
+
+            <div class="button-container">
+                <a href="{{FORM_LINK}}" class="cta-button">
+                    📝 Fill Incubatee Details Form
+                </a>
+            </div>
+
+            <p class="message">
+                We request you to complete the form at the earliest for timely updates. If you have already filled it
+                out and your details are visible on our website, please disregard this message.
+            </p>
+
+            <!-- <div class="contact-info">
+                <h4>📧 Need Assistance?</h4>
+                <p>This is an auto-generated email. Please do not reply to this email.</p>
+                <p>For any doubts or assistance, contact us at: <strong>support@miitie.org</strong></p>
+            </div> -->
+
+            <div class="regards">
+                <p>
+                    Best Regards,<br />
+                    <strong style="color: #f57c00;">MIITIE Incubation Cell</strong><br />
+                    <small style="color: #718096;">Mithila Institute of Inclusive Technological Innovation &
+                        Entrepreneurship</small>
+                </p>
+            </div>
+
+            <div class="footer-note">
+                ⚠️ This is an auto-generated email. Please do not reply to this email.<br />
+                For any queries, contact: <a href="mailto:support@miitie.org">support@miitie.org</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@aws-sdk/client-ses": "^3.966.0",
+    "@aws-sdk/client-sesv2": "^3.966.0",
+    "docx-templates": "^4.15.0",
+    "dotenv": "^17.2.3",
+    "fs": "^0.0.1-security",
+    "nodemailer": "^6.9.16"
+  }
+}
