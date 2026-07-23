@@ -7,11 +7,9 @@ const founders = require("./incubatees.js");
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const FORM_LINK = "https://forms.gle/ZBWHvyrR7cmK5oB59";
-const SUBJECT =
-  "Invitation to Manthan – National Startup Day Interaction Session | MIITIE";
+const SUBJECT = "Invitation to Pitch Deck Preparation Workshop | MIITIE";
 
-// simple template engine
+// Simple template engine
 function renderTemplate(template, data) {
   return template.replace(/{{(\w+)}}/g, (_, key) => data[key] || "");
 }
@@ -20,14 +18,13 @@ function renderTemplate(template, data) {
   try {
     const htmlTemplate = fs.readFileSync(
       path.join(__dirname, "invitation.html"),
-      "utf-8"
+      "utf-8",
     );
 
     for (const founder of founders) {
       const variables = {
-        founder: founder.founderName, // {{founder}}
-        startupName: founder.companyName, // {{startupName}}
-        formLink: FORM_LINK,
+        founder: founder.founderName,
+        startupName: founder.companyName,
       };
 
       const html = renderTemplate(htmlTemplate, variables);
@@ -37,31 +34,35 @@ To,
 ${founder.founderName}
 ${founder.companyName}
 
-Subject: Invitation to Manthan – National Startup Day Interaction Session
-
 Dear Madam/Sir,
 
-Greetings from Mithila Institute of Inclusive Technological Innovation and Entrepreneurship (MIITIE),
-Incubation Centre, Darbhanga College of Engineering.
+Greetings from Mithila Institute of Inclusive Technological Innovation and Entrepreneurship (MIITIE), Incubation Centre, Darbhanga College of Engineering, Darbhanga.
 
-We are pleased to invite ${founder.companyName} to participate in
-“Manthan” – National Startup Day Interaction Session.
+We are pleased to share with you the invitation for our upcoming **Pitch Deck Preparation Workshop**, being organized by MIITIE Incubation Centre for startup founders, entrepreneurs, and innovators.
+
+The workshop aims to help participants build compelling, investor-ready pitch decks and strengthen their presentation skills for funding and growth opportunities.
 
 Event Details:
-• Event Name: Manthan – National Startup Day
-• Date: 16th January 2026
-• Time: 02:00 PM onwards
-• Venue: Incubation Centre, Darbhanga College of Engineering, Darbhanga
 
-Please confirm your participation by filling out the form below:
-${FORM_LINK}
+• Date: 27th July 2026
+• Reporting Time: 09:30 AM
+• Venue: Auditorium, Darbhanga College of Engineering, Darbhanga
+
+The detailed invitation has been attached to this email as a PDF. We kindly request you to go through it and join us for this enriching session.
+
+We look forward to your valuable presence and participation.
 
 Best regards,
 
-MIITIE Incubation Centre
-Darbhanga College of Engineering
+Ankit Kumar
+Asst. Prof. (ME)
+Incharge, MIITIE – Incubation Centre
+Darbhanga College of Engineering, Darbhanga
 
-For any queries, please contact us at support@miitie.org
+For any queries:
+Website: https://startup.bihar.gov.in/
+Email: startup-bihar@gov.in
+Helpline: 1800 345 6214
       `.trim();
 
       await transporter.sendMail({
@@ -69,11 +70,17 @@ For any queries, please contact us at support@miitie.org
         to: founder.email,
         replyTo: process.env.REPLY_TO_EMAIL,
         subject: SUBJECT,
-        text, // plain text
-        html, // HTML template
+        text,
+        html,
         attachments: [
           {
-            filename: "Invitation.pdf",
+            filename: "Pitch-Deck-Banner.png",
+            path: path.join(__dirname, "Pitch-Deck-Banner.png"),
+            cid: "pitch-deck-banner",
+            contentType: "image/png",
+          },
+          {
+            filename: "Pitch-Deck-Preparation-Workshop.pdf",
             path: path.join(__dirname, "invitation.pdf"),
             contentType: "application/pdf",
           },
@@ -81,10 +88,11 @@ For any queries, please contact us at support@miitie.org
       });
 
       console.log(
-        `✅ ${founder.id}. Invitation sent to ${founder.companyName} (${founder.email})`
+        `✅ ${founder.id}. Invitation sent to ${founder.companyName} (${founder.email})`,
       );
 
-      await sleep(1500); // SES safe
+      // Small delay to stay within SES rate limits
+      await sleep(1500);
     }
 
     console.log("🎉 All invitations sent successfully");
