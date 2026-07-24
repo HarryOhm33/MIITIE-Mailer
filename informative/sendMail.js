@@ -2,8 +2,8 @@ require("dotenv").config();
 
 const fs = require("fs");
 const path = require("path");
-const transporter = require("./sesTransporter");
-const founders = require("./incubatees.js");
+const transporter = require("../utils/sesTransporter");
+const founders = require("../utils/incubatees.js");
 
 const REGISTRATION_LINK = "https://forms.gle/ekBtisNQQzdc9gAe8";
 const SUBJECT =

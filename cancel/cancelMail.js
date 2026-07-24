@@ -1,7 +1,7 @@
 require("dotenv").config();
 
-const transporter = require("./sesTransporter");
-const founders = require("./incubatees.js");
+const transporter = require("../utils/sesTransporter");
+const founders = require("../utils/incubatees.js");
 
 // delay helper (SES safe)
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
