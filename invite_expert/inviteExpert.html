@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invitation to Pitch Deck Preparation Workshop | MIITIE</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+            color: #2b2b2b;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 24px auto;
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e2e8f0;
+        }
+
+        .header {
+            padding: 24px 32px;
+            background: #ffffff;
+            border-bottom: 3px solid #004aad;
+        }
+
+        .header-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .logo-td {
+            width: 85px;
+            vertical-align: middle;
+        }
+
+        .logo-img {
+            max-width: 80px;
+            height: auto;
+            display: block;
+        }
+
+        .header-text-td {
+            vertical-align: middle;
+            padding-left: 16px;
+        }
+
+        .org-title {
+            margin: 0;
+            color: #004aad;
+            font-size: 17px;
+            font-weight: bold;
+            line-height: 1.3;
+        }
+
+        .org-subtitle {
+            margin: 4px 0 0;
+            color: #555555;
+            font-size: 13px;
+        }
+
+        .content {
+            padding: 32px;
+            font-size: 15px;
+            color: #333333;
+        }
+
+        .recipient-block {
+            margin-bottom: 20px;
+            padding: 14px 18px;
+            background: #f8fafc;
+            border-left: 4px solid #004aad;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .recipient-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #004aad;
+        }
+
+        .recipient-desig {
+            color: #555555;
+            font-size: 14px;
+        }
+
+        .subject-line {
+            margin: 20px 0;
+            font-size: 15px;
+            font-weight: bold;
+            color: #004aad;
+        }
+
+        .details-card {
+            margin: 24px 0;
+            padding: 20px 24px;
+            background: #f0f7ff;
+            border: 1px solid #cce3ff;
+            border-radius: 8px;
+        }
+
+        .details-card h3 {
+            margin: 0 0 14px;
+            color: #004aad;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .details-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .details-list li {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .details-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .details-label {
+            font-weight: bold;
+            color: #1a365d;
+            display: inline-block;
+            width: 140px;
+        }
+
+        .signature {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .signature p {
+            margin: 2px 0;
+            font-size: 14px;
+        }
+
+        .sig-name {
+            font-weight: bold;
+            color: #004aad;
+            font-size: 15px;
+        }
+
+        .footer {
+            padding: 18px 24px;
+            background: #004aad;
+            color: #ffffff;
+            font-size: 12px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .footer a {
+            color: #ffd08a;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <table class="header-table">
+                <tr>
+                    <td class="logo-td">
+                        <img class="logo-img" src="cid:miitie-logo" alt="MIITIE Logo" />
+                    </td>
+                    <td class="header-text-td">
+                        <div class="org-title">Mithila Institute of Inclusive Technological Innovation and Entrepreneurship</div>
+                        <div class="org-subtitle">Incubation Centre | Darbhanga College of Engineering, Darbhanga</div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="content">
+            <div class="recipient-block">
+                <div class="recipient-name">To, {{name}}</div>
+                <div class="recipient-desig">{{designation}}</div>
+            </div>
+
+            <div class="subject-line">
+                Subject: Invitation to Pitch Deck Preparation Workshop | MIITIE Incubation Centre
+            </div>
+
+            <p>Respected <strong>{{name}}</strong> Sir,</p>
+
+            <p>Greetings from Mithila Institute of Inclusive Technological Innovation and Entrepreneurship (MIITIE), Incubation Centre, Darbhanga College of Engineering, Darbhanga.</p>
+
+            <p>We are pleased to extend a cordial invitation to you for our upcoming <strong>Pitch Deck Preparation Workshop</strong>, organized by the Startup Cell, DCE Darbhanga under MIITIE Incubation Centre and supported by Startup Bihar (Government of Bihar Initiative).</p>
+
+            <p>The workshop aims to help participants build compelling, investor-ready pitch decks and strengthen their presentation skills for funding and growth opportunities.</p>
+
+            <div class="details-card">
+                <h3>Event Details</h3>
+                <ul class="details-list">
+                    <li><span class="details-label">Event:</span> Pitch Deck Preparation Workshop</li>
+                    <li><span class="details-label">Date:</span> Monday, 27th July 2026</li>
+                    <li><span class="details-label">Reporting Time:</span> 09:30 AM</li>
+                    <li><span class="details-label">Session Timing:</span> 10:00 AM – 12:30 PM</li>
+                    <li><span class="details-label">Venue:</span> Auditorium, Darbhanga College of Engineering, Darbhanga</li>
+                </ul>
+            </div>
+
+            <p>We look forward to your valuable presence and participation.</p>
+
+            <div class="signature">
+                <p>Best regards,</p>
+                <p class="sig-name">Ankit Kumar</p>
+                <p>Asst. Prof. (ME)</p>
+                <p>Incharge, MIITIE &ndash; Incubation Centre</p>
+                <p>Darbhanga College of Engineering, Darbhanga</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Mithila Institute of Inclusive Technological Innovation and Entrepreneurship (MIITIE)</p>
+            <p>Darbhanga College of Engineering, Darbhanga, Bihar</p>
+            <p>Website: <a href="https://startup.bihar.gov.in/">startup.bihar.gov.in</a> &nbsp;|&nbsp; Email: <a href="mailto:startup-bihar@gov.in">startup-bihar@gov.in</a> &nbsp;|&nbsp; Helpline: 1800 345 6214</p>
+        </div>
+    </div>
+</body>
+
+</html>
