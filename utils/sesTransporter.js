@@ -1,4 +1,5 @@
-require("dotenv").config(); // Ensure this is at the top
+const path = require("path");
+require("dotenv").config({ path: path.resolve(__dirname, "../.env") });
 const nodemailer = require("nodemailer");
 const { SES, SendRawEmailCommand } = require("@aws-sdk/client-ses");
 
